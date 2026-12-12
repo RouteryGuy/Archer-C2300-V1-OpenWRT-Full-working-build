@@ -13,34 +13,56 @@ FOR FLASHING OPENWRT AND REVERTING TO STOCK!
 DO NOT FLASH ON V2 SINCE IT DOES NOT HAVE CFE!!!!
 
 This repository is new so don't go ahead to the old repository: Do not click on this: https://github.com/RouteryGuy/Archer-C2300-V1-Firmware-Download-
-Download the firmware file from here.
-Rename it to "ArcherC2300v1_tp_recovery"
-If your PC has file format or whatever it is called turned off, do not add.bin as the bootloader will not accept it.
-If it is on and you see the file format, make sure .bin is there at the end. Mine has it turned on and flashing is successful.
-Next, I recommend you to not make it your main router after this and replace it with a better router maybe.
-Now download a free software like Tftpd64 and make the file directory to whatever folder you kept it in.
-Next, set your PC's Static IP to 192.168.0.66 (For windows, press WIN+R at the same time or right click on the Windows Start Icon and press Run. Then type ncpa.cpl and once you
-are in the config menu, Right click on Ethernet, right click on TCP/IPv4 Properties and select properties, then choose set your own IP or whateveer it is called, 
-Set the IP to 192.168.0.66, and Subnet Mask will be 255.255.255.0 no default gateway is meeded.)
-Turn off the router.
-Next, while it is off, press and hold the Reset pin button and turn on the router, until you see the WPS light on at the top.
-Tftpd64 will start the transfer. Once it is done, you are successfully in OpenWRT!
-Next to enter OpenWRT, type 192.168.1.1
-Log into OpenWRT with root, then password root.
-Now you have wireless freedom and good not garbage range!
+
+1. Download the firmware file from here.
+
+2. Rename it to "ArcherC2300v1_tp_recovery"
+
+3. If your PC has file format or whatever it is called turned off, do not add.bin as the bootloader will not accept it.
+
+4. If it is on and you see the file format, make sure .bin is there at the end. Mine has it turned on and flashing is successful.
+
+5. Next, I recommend you to not make it your main router after this and replace it with a better router maybe.
+
+6. Now download a free software like Tftpd64 and make the file directory to whatever folder you kept it in.
+
+7. Next, set your PC's Static IP to 192.168.0.66 (For windows, press WIN+R at the same time or right click on the Windows Start Icon and press Run. Then type ncpa.cpl and once youare in the config menu, Right click on Ethernet, right click on TCP/IPv4 Properties and select properties, then choose set your own IP or whatever it is called.
+
+8. Set the IP to 192.168.0.66, and Subnet Mask will be 255.255.255.0 no default gateway is needed.)
+
+9. Turn off the router.
+
+10. Next, while it is off, press and hold the Reset pin button and turn on the router, until you see the WPS light on at the top.
+
+11. Tftpd64 will start the transfer. Once it is done, you are successfully in OpenWRT!
+
+12. Next to enter OpenWRT, type 192.168.1.1
+
+13. Log into OpenWRT with root, then password root.
+
+14. Now you have wireless freedom and good not garbage range!
+
 To revert back to stock, use the mtd functiom in the SSH terminal.
-To log in, type ssh root@192.168.1.1
-It will ask you for a fingerprint thingy or whatever.
-Type yes.
-Then type the password "root"
-Type this command: 
+
+1. To log in, type ssh root@192.168.1.1
+
+2. It will ask you for a fingerprint thingy or whatever.
+
+3. Type yes.
+
+4. Then type the password "root"
+
+5. Type this command: 
 ```sh
 cat /proc/mtd
 ```
-You will see a firmware directory.
-Then exit the SSH Shell.
-Once you are out, open the folder of your Archer firmware file. I name it ArcherC2300v1_tp_recovery
-Type or paste this command:
+6. You will see a firmware directory.
+
+7. Then exit the SSH Shell.
+
+8. Once you are out, open the folder of your Archer firmware file. I name it ArcherC2300v1_tp_recovery
+
+9. Type or paste this command:
 ```powershell
 $bytes = [System.IO.File]::ReadAllBytes(".\Your_Firmware_Name.bin")
 $text = [System.Text.Encoding]::ASCII.GetString($bytes)
@@ -48,10 +70,13 @@ $offset = $text.IndexOf("fwup-ptn")
 "Offset in decimal: $offset | Hex: 0x{0:X}" -f $offset
 ```
 
-Replace Your Firmware Name with whatever the file name is.
+10. Replace Your Firmware Name with whatever the file name is.
+
 Note: On most TP-Link Broadcom/SafeLoader images, this prints 131584 (0x20200) or 524800 (0x80200).
-If it returns -1, use 0x20200 (131584) as the standard TP-Link bootloader skip length.
-After it is done, then type or paste this command:
+
+11. If it returns -1, use 0x20200 (131584) as the standard TP-Link bootloader skip length.
+
+12. After it is done, then type or paste this command:
 ```powershell
 $inFile  = ".\Your_Firmware_File.bin"
 $outFile = ".\ArcherC2300v1_tp_recovery.bin"
@@ -67,18 +92,23 @@ Note again: Replace "Your_Firmware_File" with the name but not .bin
 
 
 Note 2: Please do not change the name of the stripped bootloader bin file.
-After that, type this command:
+
+13. After that, type this command:
 ```powershell
 Get-Item $inFile, $outFile | Select-Object Name, Length
 [System.Text.Encoding]::ASCII.GetString([System.IO.File]::ReadAllBytes($outFile)[0..31])
 ```
 
-ArcherC2300v1_tp_recovery.bin will be smaller than the original file by $skip bytes (e.g., 131,584 bytes smaller),
+Note: ArcherC2300v1_tp_recovery.bin will be smaller than the original file by $skip bytes (e.g., 131,584 bytes smaller),
 and the first 32 characters will show fwup-ptn (or your kernel header) instead of U-Boot/CFE strings.
-After that, download a free software called WinSCP.
-Then make whatever a session just type the Host, 192.168.1.1, then in username type root and password root.
-Then drag and drop your stripped firmware file into the tmp folder.
-Then after that, paste this command:
+
+14. After that, download a free software called WinSCP.
+
+15. Then make whatever a session just type the Host, 192.168.1.1, then in username type root and password root.
+
+16. Then drag and drop your stripped firmware file into the tmp folder.
+
+17. Then after that, paste this command:
 ```sh
 mtd -r write /tmp/ArcherC2300v1_tp_recovery.bin firmware
 ```
