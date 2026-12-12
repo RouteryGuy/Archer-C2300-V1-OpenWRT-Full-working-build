@@ -6,6 +6,8 @@ The Archer C2300, what I call a Farcher C2300 after my sleep deprivation in my P
 
 No build is here at the moment so please wait for a few hours/minutes/days/years/decades/centuries while I am compiling
 
+A century has passed and now it is December 12 2026 That my .bin has finished at 10:8PM. Tested on the C2300 V1 and now it works out of the box directly with 2.4ghz! No NitroQAM and DTS SPROM fixup though.
+
 These next few steps are copy-pasted from my old README with a few edits.
 
 FOR FLASHING OPENWRT AND REVERTING TO STOCK!
